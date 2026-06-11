@@ -1,0 +1,56 @@
+@import "../../../../SCSS/variables.scss";
+
+.orderCard {
+  width: 100%;
+  background: $lightDark;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 16px;
+  padding: 8px 16px;
+  gap: 24px;
+
+  .orderHeader {
+    font-size: 18px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+    .price {
+      font-size: 24px;
+
+      &.priceForDriver {
+        color: $green;
+      }
+    }
+
+    .canceled {
+      color: $red;
+      font-size: 24px;
+    }
+  }
+
+  .orderBody {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .pointsContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment {
+      display: flex;
+      flex-direction: column;
+      font-size: 18px;
+      gap: 8px;
+
+      .commentHeader {
+        color: $darkGray;
+      }
+    }
+  }
+}

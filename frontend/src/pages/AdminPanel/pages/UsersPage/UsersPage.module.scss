@@ -1,0 +1,69 @@
+@import "../../../../SCSS/variables.scss";
+
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 52px;
+
+  .pageTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 300;
+  }
+
+  .pageBody {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-wrap: nowrap;
+    container-type: inline-size;
+    container-name: pageBody;
+
+    .searchBar {
+      display: flex;
+      align-items: center;
+      display: flex;
+
+      input {
+        min-width: 100%;
+      }
+
+      button {
+        width: 180px;
+        height: 54px;
+      }
+    }
+
+    .scrollBar {
+      height: 75%;
+      overflow-y: scroll;
+      .userList {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      scrollbar-width: none;
+    }
+
+    @container pageBody (max-width: 576px) {
+      .scrollBar {
+        height: 70%;
+      }
+      .searchBar {
+        flex-direction: column;
+        align-items: start;
+        gap: 8px;
+      }
+
+      input {
+        width: 100%;
+      }
+    }
+  }
+}

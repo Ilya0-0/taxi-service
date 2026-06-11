@@ -1,0 +1,103 @@
+@import "../../../../SCSS/variables.scss";
+
+.openPanel {
+  width: 100%;
+  padding: 0 16px;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%);
+  z-index: 999;
+}
+
+.panel {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  padding: 32px 16px 32px 16px;
+  height: 75%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: $lightDark;
+  container-type: inline-size;
+  container-name: panel;
+  z-index: 999;
+
+  .hidePanelContent {
+    display: none;
+  }
+
+  .hidePanelBtn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    cursor: pointer;
+  }
+
+  .pointsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .point {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 18px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      background: $darkGray;
+
+      input {
+        padding-top: 24px;
+        font-size: 14px;
+      }
+
+      label {
+        left: 16px;
+        text-wrap: nowrap;
+      }
+    }
+  }
+
+  .tariffsList {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .tariff {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      border-radius: 16px;
+      font-size: clamp(16px, 1.3vw, 24px);
+
+      &.selected {
+        background: $darkGray;
+        outline: 2px solid $darkGray;
+      }
+      &:hover {
+        outline: 2px solid $darkGray;
+      }
+    }
+  }
+
+  @container panel (max-width: 100px) {
+    .hidePanelContent {
+      display: flex;
+      flex-direction: column;
+    }
+    .pointsContainer {
+      display: none;
+    }
+    .tariffsList {
+      display: none;
+    }
+    button {
+      display: none;
+    }
+  }
+}

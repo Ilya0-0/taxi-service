@@ -1,0 +1,88 @@
+@import "../../../../SCSS/variables.scss";
+
+.commentContainer {
+  width: 100%;
+  container-type: inline-size;
+  container-name: comment-container;
+}
+.comment {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  background: $lightDark;
+  border-radius: 16px;
+  padding: 16px 24px;
+
+  .commentBody {
+    flex-basis: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h5 {
+      font-size: 16px;
+      font-weight: 300;
+      color: $darkGray;
+    }
+
+    p {
+      font-size: clamp(16px, 3vw, 18px);
+    }
+
+    .commentData {
+      display: flex;
+      flex-direction: column;
+
+      .commentUser {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .contactInfo {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+    }
+
+    .commentText {
+      display: flex;
+      flex-direction: column;
+
+      p {
+        text-wrap: wrap;
+      }
+    }
+  }
+
+  .userDataManagmentBtn {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    button {
+      height: 50px;
+    }
+  }
+}
+
+@container comment-container (max-width: 768px) {
+  .comment {
+    flex-direction: column;
+  }
+}
+
+@container comment-container (max-width: 480px) {
+  .comment {
+    align-items: start;
+
+    .commentUser {
+      display: flex;
+      flex-direction: column;
+      align-items: start !important;
+    }
+  }
+}

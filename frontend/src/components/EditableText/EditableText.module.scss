@@ -1,0 +1,26 @@
+@import "../../SCSS/variables.scss";
+
+.container {
+  width: 100%;
+  container-type: inline-size;
+  container-name: editableContainer;
+  .editableText {
+    display: flex;
+    gap: 4px;
+
+    .label {
+      cursor: pointer;
+    }
+
+    input {
+      outline: 2px solid $lightDark;
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+  }
+  @container editableContainer (max-width:576px) {
+    .editableText {
+      flex-direction: column;
+    }
+  }
+}

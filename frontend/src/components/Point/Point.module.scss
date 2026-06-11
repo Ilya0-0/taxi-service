@@ -1,0 +1,11 @@
+@import "../../SCSS/variables.scss";
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: $darkGray;
+}

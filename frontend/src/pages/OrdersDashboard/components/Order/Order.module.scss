@@ -1,0 +1,36 @@
+@import "../../../../SCSS/variables.scss";
+.cardContainer {
+  display: flex;
+  width: 100%;
+}
+.cardBody {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .cardDescription {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .descriptionItem {
+      .lable {
+        color: $darkGray;
+      }
+    }
+  }
+  .cardBtn {
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    align-items: end;
+    justify-content: end;
+
+    .acceptCardBtn {
+      padding: 4px 36px;
+      border-radius: 50px;
+      color: $green;
+      background: $darkGray;
+    }
+  }
+}

@@ -1,0 +1,55 @@
+@import "../../SCSS/variables.scss";
+
+.bannerStyle {
+  margin: 36px 0 120px 0;
+  background-image: url(../../assets/gradient.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  height: 360px;
+
+  @media (max-width: 1024px) {
+    height: 240px;
+  }
+  @media (max-width: 768px) {
+    height: 160px;
+  }
+}
+
+.carStyle {
+  overflow: visible;
+  height: 80%;
+  object-position: center 0;
+  position: absolute;
+  bottom: -44px;
+
+  @media (max-width: 1024px) {
+    height: 70%;
+    bottom: -10px;
+  }
+  @media (max-width: 768px) {
+    height: 80%;
+    bottom: -20px;
+  }
+}
+
+.title {
+  font-size: clamp(36px, 5vw, 68px);
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.link {
+  height: 200px;
+  background: $lightDark;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px 0 32px;
+  margin-bottom: 24px;
+
+  .link_title {
+    font-size: clamp(24px, 3vw, 36px);
+  }
+}

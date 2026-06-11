@@ -1,0 +1,46 @@
+@import "../../SCSS/variables.scss";
+
+.popup {
+  position: absolute;
+  bottom: 40px;
+  right: 20px;
+  z-index: 999;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: $darkGray;
+  display: flex;
+  gap: 16px;
+  max-width: 300px;
+  opacity: 0;
+  transform: translateX(10px);
+  animation: appearance 0.5s 1s ease-in forwards;
+
+  @keyframes appearance {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+.msgBlock {
+  font-size: 18px;
+  word-break: normal;
+}
+
+.closeLinkContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: end;
+
+  a {
+    display: flex;
+    align-items: end;
+  }
+
+  * {
+    cursor: pointer;
+  }
+}

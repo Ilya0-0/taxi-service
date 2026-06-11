@@ -1,0 +1,19 @@
+.tariffDataContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  .tariffData {
+    display: flex;
+    flex-direction: column;
+    .tariffDataItem {
+      display: flex;
+      gap: 4px;
+      font-size: clamp(16px, 2.5vw, 24px);
+    }
+  }
+
+  button {
+    width: 180px;
+    height: 54px;
+  }
+}

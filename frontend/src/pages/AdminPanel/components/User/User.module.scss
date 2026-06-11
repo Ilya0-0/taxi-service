@@ -1,0 +1,83 @@
+@import "../../../../SCSS/variables.scss";
+
+.user {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: $lightDark;
+  border-radius: 16px;
+  padding: 16px 24px;
+  container-type: inline-size;
+  container-name: user-container;
+
+  .userAvatar {
+    border: 2px solid $white;
+    padding: 16px;
+    background: $lightDark;
+    border-radius: 50%;
+  }
+
+  .userBody {
+    flex-grow: 1;
+    display: flex;
+
+    .userData {
+      display: flex;
+      flex-direction: column;
+
+      .userDataItem {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        h5 {
+          font-size: 16px;
+          font-weight: 300;
+          color: $darkGray;
+        }
+
+        p {
+          font-size: 18px;
+        }
+
+        .contactInfo {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+      }
+    }
+  }
+
+  .userDataManagmentBtn {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    button:nth-child(1) {
+      height: 50px;
+    }
+    button:nth-child(2) {
+      height: 24px;
+    }
+  }
+
+  @container user-container (max-width: 768px) {
+    .userBody {
+      flex-direction: column;
+    }
+    .userDataManagmentBtn {
+      flex-grow: 1;
+      flex-direction: row;
+      align-items: end;
+      justify-content: space-between;
+    }
+  }
+
+  @container user-container (max-width: 480px) {
+    .userDataManagmentBtn {
+      flex-direction: column;
+    }
+  }
+}

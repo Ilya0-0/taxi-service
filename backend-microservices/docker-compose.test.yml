@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  order-test-db:
+    image: postgres:15-alpine
+    container_name: okey-order-postgres-test
+    environment:
+      POSTGRES_DB: okey_orders_test
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+    ports:
+      - '5436:5432'
+    networks:
+      - okey-test-network
+
+  redis-test:
+    image: redis:7-alpine
+    container_name: okey-redis-test
+    ports:
+      - '6380:6379'
+    networks:
+      - okey-test-network
+
+  rabbitmq-test:
+    image: rabbitmq:3-management-alpine
+    container_name: okey-rabbitmq-test
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - '5673:5672'
+      - '15673:15672'
+    networks:
+      - okey-test-network
+
+networks:
+  okey-test-network:
+    driver: bridge

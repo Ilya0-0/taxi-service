@@ -1,0 +1,42 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  .form_title {
+    font-size: clamp(36px, 4vw, 56px);
+
+    @media (max-width: 1024px) {
+      text-align: center;
+    }
+  }
+
+  .inputsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+  }
+
+  .buttonsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    a {
+      text-wrap: nowrap;
+      font-size: clamp(18px, 1.5vw, 24px);
+
+      span {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .error {
+    position: absolute;
+    top: -32px;
+    font-size: 16px;
+  }
+}

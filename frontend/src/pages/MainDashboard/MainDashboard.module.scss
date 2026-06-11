@@ -1,0 +1,13 @@
+@import "../../SCSS/variables.scss";
+
+.dashboard {
+  display: flex;
+  height: calc(100vh - $heightHeader);
+}
+
+.mapContainer {
+  flex-grow: 1;
+  flex-shrink: 1;
+  height: 100%;
+  overflow: hidden;
+}

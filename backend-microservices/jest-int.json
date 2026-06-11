@@ -1,0 +1,15 @@
+{
+	"globalSetup": "<rootDir>/apps/orders-service/setup-env.js",
+	"moduleFileExtensions": ["js", "json", "ts"],
+	"rootDir": ".",
+	"testEnvironment": "node",
+	"testRegex": "apps/orders-service/.*\\.integration-spec\\.ts$",
+	"transform": {
+		"^.+\\.(t|j)s$": "ts-jest"
+	},
+	"transformIgnorePatterns": ["node_modules/(?!(@faker-js/faker)/)"],
+	"moduleNameMapper": {
+		"^@app/shared(|/.*)$": "<rootDir>/libs/shared/src/$1"
+	},
+	"roots": ["<rootDir>/apps/orders-service", "<rootDir>/libs/shared"]
+}

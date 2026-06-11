@@ -1,0 +1,64 @@
+@import "../../../../SCSS/variables.scss";
+
+.panel {
+  padding: 64px 16px 32px 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: $darkGray;
+  position: relative;
+  gap: 16px;
+  container-type: inline-size;
+  container-name: panel;
+
+  .hidePanelContent {
+    display: none;
+  }
+
+  .hidePanelBtn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    cursor: pointer;
+  }
+
+  .ordersList {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+
+    .orders {
+      width: 100%;
+      background: $lightDark;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-radius: 16px;
+      font-size: clamp(16px, 1.3vw, 24px);
+    }
+  }
+
+  @container panel (max-width: 100px) {
+    .hidePanelContent {
+      display: flex;
+      flex-direction: column;
+    }
+    .pointsContainer {
+      display: none;
+    }
+    .ordersList {
+      display: none;
+    }
+    button {
+      display: none;
+    }
+    p {
+      display: none;
+    }
+  }
+}

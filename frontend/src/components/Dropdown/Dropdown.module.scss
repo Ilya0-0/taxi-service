@@ -1,0 +1,41 @@
+@import "../../SCSS/variables.scss";
+
+.dropdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font-size: 16px;
+  background: $white;
+  color: $dark;
+  border-radius: 50px;
+  transition: 300ms;
+  border: 2px solid $white;
+
+  .select {
+    padding: 8px;
+    user-select: none;
+    display: flex;
+    outline: none;
+    text-align: center;
+
+    option {
+      display: flex;
+    }
+  }
+
+  &:hover {
+    background: $gray;
+    border: 2px solid $gray;
+  }
+  &:active {
+    background: $gray;
+  }
+
+  .chevron {
+    margin-right: 8px;
+    &.chevronOpen {
+      transform: rotate(180deg);
+    }
+  }
+}

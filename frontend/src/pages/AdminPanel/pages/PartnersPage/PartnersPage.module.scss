@@ -1,0 +1,45 @@
+@import "../../../../SCSS/variables.scss";
+
+.page {
+  min-height: 658px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 52px;
+
+  .pageTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 300;
+  }
+
+  .pageBody {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-wrap: nowrap;
+    container-type: inline-size;
+    container-name: pageBody;
+
+    .scrollBar {
+      height: 90%;
+      overflow-y: scroll;
+      .feedbacksList {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      scrollbar-width: none;
+    }
+
+    @container pageBody (max-width: 576px) {
+      .scrollBar {
+      }
+    }
+  }
+}

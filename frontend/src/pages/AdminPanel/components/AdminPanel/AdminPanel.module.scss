@@ -1,0 +1,60 @@
+@import "../../../../SCSS/variables.scss";
+
+.adminMenu {
+  min-width: 420px;
+  height: 100%;
+  padding-top: 36px;
+  background: $lightDark;
+  z-index: 999;
+
+  &.closed {
+    width: 100px;
+  }
+
+  .adminMenuHeader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 24px 16px 24px;
+
+    .adminMenuTitle {
+      font-size: 24px;
+      font-weight: 300;
+    }
+    .toggleIcon {
+      cursor: pointer;
+      position: absolute;
+      right: 0;
+    }
+  }
+
+  .adminMenuUl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .adminMenuLi {
+      font-size: clamp(16px, 2vw, 18px);
+      padding: 8px;
+      padding-inline: 24px;
+
+      .navLink {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      &.active {
+        background: $darkGray;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    position: absolute;
+    left: 0;
+    width: 100vw;
+    height: 1000px;
+  }
+}

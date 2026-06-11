@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@SCSS/*": ["src/SCSS/*"],
+      "@assets/*": ["src/assets/*"],
+      "@modules/*": ["src/modules/*"],
+      "@api/*": ["src/API/*"]
+    }
+  },
+  "include": ["src", "webpack.config.js"]
+}

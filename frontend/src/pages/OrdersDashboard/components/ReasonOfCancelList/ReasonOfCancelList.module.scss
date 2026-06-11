@@ -1,0 +1,59 @@
+@import "../../../../SCSS/variables.scss";
+
+.panel {
+  padding: 32px 16px;
+  height: 100%;
+  display: flex;
+  gap: 36px;
+  flex-direction: column;
+  background: $lightDark;
+  position: relative;
+  container-type: inline-size;
+  container-name: panel;
+
+  h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 400;
+    color: #fff;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    .reasonContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-grow: 1;
+    }
+  }
+
+  .reasonItem {
+    display: flex;
+    align-items: center;
+    color: #fff;
+
+    input[type="radio"] {
+      margin-right: 0.5rem;
+    }
+
+    label {
+      font-size: 1rem;
+    }
+  }
+
+  .error {
+    color: #ff4d4d;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  @container panel (max-width: 100px) {
+    .submitButton {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: taxi-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - '${DB_PORT}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - taxi-network
+
+  feedback-db:
+    image: postgres:15-alpine
+    container_name: feedback-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${FEEDBACK_DB_NAME}
+      POSTGRES_USER: ${FEEDBACK_DB_USERNAME}
+      POSTGRES_PASSWORD: ${FEEDBACK_DB_PASSWORD}
+    ports:
+      - '${FEEDBACK_DB_PORT}:5432'
+    volumes:
+      - feedback_pgdata:/var/lib/postgresql/data
+    networks:
+      - taxi-network
+
+  car-db:
+    image: postgres:15-alpine
+    container_name: car-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${CAR_DB_NAME}
+      POSTGRES_USER: ${CAR_DB_USERNAME}
+      POSTGRES_PASSWORD: ${CAR_DB_PASSWORD}
+    ports:
+      - '${CAR_DB_PORT}:5432'
+    volumes:
+      - cars_pgdata:/var/lib/postgresql/data
+    networks:
+      - taxi-network
+
+  order-db:
+    image: postgres:15-alpine
+    container_name: order-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${ORDER_DB_NAME}
+      POSTGRES_USER: ${ORDER_DB_USERNAME}
+      POSTGRES_PASSWORD: ${ORDER_DB_PASSWORD}
+    ports:
+      - '${ORDER_DB_PORT}:5432'
+    volumes:
+      - orders_pgdata:/var/lib/postgresql/data
+    networks:
+      - taxi-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: taxi-redis
+    restart: always
+    ports:
+      - '${REDIS_PORT}:6379'
+    networks:
+      - taxi-network
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: taxi-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RMQ_PASS:-guest}
+    ports:
+      - '${RMQ_PORT}:5672'
+      - '${RMQ_MGMT_PORT}:15672'
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - taxi-network
+
+networks:
+  taxi-network:
+    driver: bridge
+
+volumes:
+  pgdata:
+  cars_pgdata:
+  orders_pgdata:
+  rabbitmq_data:
+  feedback_pgdata:

@@ -1,0 +1,73 @@
+@import "../../../../SCSS/variables.scss";
+
+.openPanel {
+  width: 100%;
+  padding: 0 16px;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%);
+  z-index: 999;
+}
+
+.panel {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  padding: 32px 16px 32px 16px;
+  height: 75%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: $lightDark;
+  container-type: inline-size;
+  container-name: panel;
+  z-index: 999;
+
+  .hidePanelContent {
+    display: none;
+  }
+
+  .hidePanelBtn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    cursor: pointer;
+  }
+
+  .ordersList {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+
+    .orders {
+      width: 100%;
+      background: $dark;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-radius: 16px;
+      font-size: clamp(16px, 1.3vw, 24px);
+    }
+  }
+
+  @container panel (max-width: 100px) {
+    .hidePanelContent {
+      display: flex;
+      flex-direction: column;
+    }
+    .pointsContainer {
+      display: none;
+    }
+    .tariffsList {
+      display: none;
+    }
+    button {
+      display: none;
+    }
+  }
+}

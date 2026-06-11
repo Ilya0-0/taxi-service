@@ -1,0 +1,67 @@
+@import "../../../../SCSS/variables.scss";
+
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 52px;
+
+  .pageTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 300;
+  }
+
+  .pageBody {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-wrap: nowrap;
+    container-type: inline-size;
+    container-name: pageBody;
+
+    .tariffLinks {
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      button {
+        width: 180px;
+        height: 54px;
+        border: none;
+      }
+
+      .activeTariff {
+        background: $darkGreen;
+      }
+    }
+
+    .tariffDetails {
+      min-height: 300px;
+      display: flex;
+      gap: 16px;
+      flex-direction: column;
+    }
+
+    @container pageBody (max-width:768px) {
+      .tariffLinks {
+        button {
+          width: 33%;
+        }
+      }
+    }
+    @container pageBody (max-width:500px) {
+      .tariffLinks {
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@import "../../SCSS/variables.scss";
+
+.dashboard {
+  display: flex;
+  height: calc(100vh - $heightHeader);
+}
+
+.mapContainer {
+  flex-grow: 1;
+  flex-shrink: 1;
+  height: 100%;
+  overflow: hidden;
+}
+
+.loading {
+  text-align: center;
+  font-size: 16px;
+  color: #6c757d;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.error {
+  text-align: center;
+  color: #dc3545;
+  font-size: 16px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
